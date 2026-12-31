@@ -30,9 +30,6 @@
  * ║       USING (auth.uid() = user_id)                                   ║
  * ║       WITH CHECK (auth.uid() = user_id);                             ║
  * ║                                                                      ║
- * ║  4. ANTHROPIC API:                                                   ║
- * ║     - The x-api-key header is pre-injected (no key needed here)      ║
- * ║                                                                      ║
  * ║  5. DEPENDENCIES (CDN-loaded):                                       ║
  * ║     - React 18, ReactDOM 18                                         ║
  * ║     - @supabase/supabase-js v2                                       ║
@@ -50,10 +47,6 @@ const SUPABASE_URL = "https://jyrsanijnpcgfwnmznel.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_0OH3rsmQG98okxUYS6rEsA_Ty87kO21";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-// ─── Anthropic Config ────────────────────────────────────────────────────────
-const ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages";
-const ANTHROPIC_MODEL = "claude-3-5-sonnet-20241022";
 
 // ─── Date Helpers ────────────────────────────────────────────────────────────
 const todayStr = () => new Date().toISOString().split("T")[0];
@@ -253,7 +246,7 @@ const injectStyles = () => {
       box-shadow: 0 0 12px var(--violet);
     }
 
-    /* ── AI Panel Slide ─────────────────────── */
+    /* ── Coaching Panel Slide ─────────────────────── */
     @keyframes slideInRight {
       from { transform: translateX(100%); opacity: 0; }
       to { transform: translateX(0); opacity: 1; }
@@ -858,7 +851,7 @@ const AddHabitForm = ({ onAdd, loading }) => {
   );
 };
 
-// ─── AI Coaching Panel ───────────────────────────────────────────────────────
+// ─── Coaching Panel ───────────────────────────────────────────────────────
 const AICoachingPanel = ({ isOpen, onClose, habits }) => {
   const [response, setResponse] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -903,7 +896,7 @@ const AICoachingPanel = ({ isOpen, onClose, habits }) => {
     setResponse("");
     setDisplayedText("");
 
-    // Simulate network delay for "AI" processing effect
+    // Simulate network delay for a loading effect
     await new Promise((resolve) => setTimeout(resolve, 800));
 
     try {
@@ -1029,10 +1022,10 @@ const AICoachingPanel = ({ isOpen, onClose, habits }) => {
                 letterSpacing: "1px",
               }}
             >
-              AI MISSION BRIEFING
+              MISSION BRIEFING
             </h2>
             <p style={{ fontSize: "11px", color: "var(--text-secondary)", margin: "4px 0 0", letterSpacing: "1px" }}>
-              POWERED BY CLAUDE SONNET
+              BASED ON YOUR HABIT DATA
             </p>
           </div>
           <button
@@ -1257,7 +1250,7 @@ const SignInScreen = ({ onSignIn, loading, error }) => {
         >
           Track your habits across the cosmos.
           <br />
-          Build streaks. Get AI coaching.
+          Build streaks. Get coaching tips.
         </p>
 
         {error && (
@@ -1322,7 +1315,7 @@ const SignInScreen = ({ onSignIn, loading, error }) => {
         </button>
 
         <p style={{ fontSize: "10px", color: "rgba(255,255,255,0.25)", margin: "20px 0 0", letterSpacing: "0.5px" }}>
-          Secured by Supabase • Powered by Claude
+          Secured by Supabase • Built with React
         </p>
       </div>
     </div>
@@ -1591,7 +1584,7 @@ export default function HabitTracker() {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            {/* AI Coach Button */}
+            {/* Coach Button */}
             <button
               onClick={() => setCoachOpen(true)}
               disabled={habits.length === 0}
@@ -1814,7 +1807,7 @@ export default function HabitTracker() {
         </div>
       </div>
 
-      {/* AI Coaching Panel */}
+      {/* Coaching Panel */}
       <AICoachingPanel
         isOpen={coachOpen}
         onClose={() => setCoachOpen(false)}

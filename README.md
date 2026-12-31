@@ -1,22 +1,23 @@
 <p align="center">
   <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white" />
   <img src="https://img.shields.io/badge/Supabase-Auth%20%26%20DB-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" />
-  <img src="https://img.shields.io/badge/Claude-AI%20Coach-8B5CF6?style=for-the-badge&logo=anthropic&logoColor=white" />
   <img src="https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
 </p>
 
 <h1 align="center">🛸 Habits Tracker</h1>
 
 <p align="center">
-  <strong>A full-stack habit tracking app with AI coaching, built with React, Supabase, and Claude.</strong>
+  <strong>A full-stack habit tracking app with built-in coaching, built with React and Supabase.</strong>
 </p>
 
 <p align="center">
-  Track habits across the cosmos. Build streaks. Get personalized AI coaching.<br/>
+  Track habits across the cosmos. Build streaks. Get coaching tips from your own data.<br/>
   Wrapped in a deep-space command center aesthetic.
 </p>
 
 ---
+
+[![CI](https://github.com/twayibsmk/habittracker/actions/workflows/ci.yml/badge.svg)](https://github.com/twayibsmk/habittracker/actions/workflows/ci.yml)
 
 ## ✨ Features
 
@@ -27,7 +28,7 @@
 | 🔥 **Streak Tracking** | Consecutive day/week streak counter per habit |
 | 🎯 **Progress Ring** | Circular SVG ring showing today's overall completion |
 | 📅 **Week Calendar** | Mini 7-day calendar row per habit showing weekly progress |
-| 🤖 **AI Coaching** | Personalized feedback from Claude Opus based on your habit data |
+| 🤖 **Coaching** | Rule-based feedback from your habit data, computed in the browser |
 | 🌌 **Space UI** | Deep-space aesthetic with floating cards, star fields, and particle confetti |
 
 ## 🎨 Design
@@ -37,13 +38,12 @@
 - **Interactions**: Particle confetti on check-off, hover glows, smooth transitions
 - **Colors**: Midnight navy base, neon cyan `#00FFD1`, electric violet `#9B5DE5`
 - **Typography**: [Orbitron](https://fonts.google.com/specimen/Orbitron) for headings, [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) for data
-- **AI Panel**: Slides in from the right with a typewriter-style response reveal
+- **Coaching panel**: Slides in from the right with a typewriter-style response reveal
 
 ## 🛠️ Tech Stack
 
 - **Frontend**: React 18 + Vite 6
 - **Auth & Database**: [Supabase](https://supabase.com) (PostgreSQL + Row Level Security)
-- **AI**: [Anthropic Claude](https://anthropic.com) (`claude-opus-4-6-20251101`)
 - **Styling**: Vanilla CSS with injected keyframe animations
 - **Fonts**: Google Fonts (Orbitron, JetBrains Mono)
 
@@ -135,19 +135,14 @@ habittracker/
     └── HabitTracker.jsx    # Main app component (all features)
 ```
 
-## 🧠 AI Coaching
+## 🧠 Coaching
 
-The **"Get Coaching"** button sends your full habit data to Claude, including:
-- Habit names and frequencies
-- Current streak counts
-- Recent completion history
-- Today's completion status
+The **Coach** panel summarises your habits using simple rules in the browser. No data is sent to an AI service.
 
-Claude responds with a structured mission briefing:
-- 🛰️ **Mission Status** — Overall assessment
-- 🌟 **What's Working** — Wins and strong streaks
-- ⚠️ **Attention Needed** — Habits that are slipping
-- 🚀 **Next Steps** — Concrete recommendations for the next 48 hours
+- 🛰️ **Mission Status**: today's completion level
+- 🌟 **What's Working**: your longest current streak
+- ⚠️ **Attention Needed**: habits that have lapsed
+- 🚀 **Next Steps**: what to do next
 
 ## 📋 Available Scripts
 
@@ -162,7 +157,6 @@ Claude responds with a structured mission briefing:
 - Row Level Security (RLS) ensures users can only access their own habits
 - Supabase anon key is safe to expose client-side (RLS protects the data)
 - Google OAuth tokens are managed entirely by Supabase Auth
-- The Anthropic API key is pre-injected and not stored in the codebase
 
 ## 📝 License
 
